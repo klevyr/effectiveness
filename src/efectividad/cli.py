@@ -323,7 +323,6 @@ def status_config(
 ) -> None:
     """Muestra las fechas disponibles en el almacenamiento Parquet."""
     cfg = load_config(env)
-    base_path: Path = cfg["paths"]["data"]
 
     typer.echo(cfg["sftp"])
     typer.echo(cfg["as400"])
