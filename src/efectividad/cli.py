@@ -317,6 +317,18 @@ def status(
         )
 
 
+@app.command()
+def status_config(
+    env: str = typer.Option("dev", "--env", "-e", help="Entorno de configuración"),
+) -> None:
+    """Muestra las fechas disponibles en el almacenamiento Parquet."""
+    cfg = load_config(env)
+    base_path: Path = cfg["paths"]["data"]
+
+    typer.echo(cfg["sftp"])
+    typer.echo(cfg["as400"])
+
+
 # ---------------------------------------------------------------------------
 # Helpers internos
 # ---------------------------------------------------------------------------
@@ -338,7 +350,9 @@ def _run_transfers(cfg: dict, transfer_dir: Path, date_str: str) -> None:
             file_name,
             config_section="SQL",
             config_key="Where",
-            config_value=f"S1XX84W NOT IN ('0000000000','0') AND S1Z141Q2 = '{date_str}'",
+            config_value="S1XX84G <> 'COLPUSHSMS' "
+            + "AND S1XX84W NOT IN ('0000000000','0') "
+            + f"AND S1Z141Q2 = '{date_str}'",
         )
         transfers.acsbundle_download()
 
