@@ -2,6 +2,7 @@
 
 Carga configuración desde YAML y variables de entorno.
 """
+
 from __future__ import annotations
 
 import os
@@ -10,7 +11,6 @@ from typing import Any
 
 import yaml
 from dotenv import dotenv_values
-
 
 _PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 _CFG_DIR = _PROJECT_ROOT / "cfg"
@@ -22,14 +22,6 @@ def _resolve_path(value: str, base: Path | None = None) -> Path:
     if p.is_absolute():
         return p
     return (base or _PROJECT_ROOT) / p
-
-
-def _env(key: str, default: str | None = None, required: bool = False) -> str:
-    """Lee una variable de entorno."""
-    val = os.environ.get(key, default)
-    if required and val is None:
-        raise EnvironmentError(f"Variable de entorno requerida no encontrada: {key}")
-    return val or ""
 
 
 def _load_env_values() -> dict[str, str | None]:
@@ -88,10 +80,10 @@ def load_config(env: str = "dev") -> dict[str, Any]:
     raw["sftp"]["host"] = _config_env("SFTP_HOST", env_values, required=True)
     raw["sftp"]["port"] = int(_config_env("SFTP_PORT", env_values, "22"))
     raw["sftp"]["uid"] = _config_env("SFTP_UID", env_values, required=True)
-    raw["sftp"]["pwd"] = _config_env("SFTP_PWD", env_values, required=True)
+    raw["sftp"]["pwd"] = _config_env("PY_SFTP_PWD", env_values, required=True)
 
     raw["as400"] = raw.get("as400") or {}
     raw["as400"]["user"] = _config_env("AS400_USER", env_values, required=True)
-    raw["as400"]["password"] = _config_env("AS400_PASS", env_values, required=True)
+    raw["as400"]["password"] = _config_env("PY_AS400_PWD", env_values, required=True)
 
     return raw

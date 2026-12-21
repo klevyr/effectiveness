@@ -218,7 +218,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Efectividad - Datos generados
-bin/
 data/
 exportaciones/
 vendor/
@@ -233,3 +232,6 @@ transfers/
 
 # VsCode configurations
 .vscode/
+
+# as400 bundle
+acsbundle.jar 
